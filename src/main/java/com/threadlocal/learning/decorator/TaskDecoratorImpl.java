@@ -25,7 +25,7 @@ public class TaskDecoratorImpl implements TaskDecorator {
 
                 System.out.println("Decorator Worker Thread: " + Thread.currentThread().getName());
 
-//                runnable.run();
+                runnable.run();
 
             } finally {
                 Employee.clear();
