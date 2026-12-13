@@ -5,10 +5,13 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.slf4j.MDC;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
 
 
 @Component
@@ -22,6 +25,11 @@ public class EmployeeFilter extends OncePerRequestFilter {
         try {
 
             String name = request.getHeader("emp-name");
+            String requestId = request.getHeader("X-Request-ID");
+            Map<String,String> map = new HashMap<>();
+            map.put("requestId",requestId);
+            MDC.setContextMap(map);
+
             Employee.setName(name);
 
             System.out.println("Filter Thread: "
@@ -29,6 +37,9 @@ public class EmployeeFilter extends OncePerRequestFilter {
 
             System.out.println("Filter Name: "
                     + Employee.getName());
+
+            System.out.println("Filter Name: "
+                    + MDC.get("requestId"));
 
             filterChain.doFilter(request,response);
         }finally {
