@@ -1,0 +1,19 @@
+package com.threadlocal.learning.service;
+
+import com.threadlocal.learning.dto.Employee;
+import org.springframework.scheduling.annotation.Async;
+import org.springframework.stereotype.Service;
+
+@Service
+public class EmployeeAysncService {
+
+    @Async("employeeExecutor")
+//    @Async
+    public void test() {
+
+        System.out.println("Async Service Thread: " + Thread.currentThread().getName());
+
+        System.out.println("Async Service Name: " + Employee.getName());
+    }
+
+}
