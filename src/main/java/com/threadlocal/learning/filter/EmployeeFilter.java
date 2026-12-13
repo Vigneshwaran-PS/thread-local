@@ -22,10 +22,10 @@ public class EmployeeFilter extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request,
                                     HttpServletResponse response,
                                     FilterChain filterChain) throws ServletException, IOException {
+        String requestId = request.getHeader("X-Request-ID");
         try {
-
             String name = request.getHeader("emp-name");
-            String requestId = request.getHeader("X-Request-ID");
+
             Map<String,String> map = new HashMap<>();
             map.put("requestId",requestId);
             MDC.setContextMap(map);
@@ -44,6 +44,11 @@ public class EmployeeFilter extends OncePerRequestFilter {
             filterChain.doFilter(request,response);
         }finally {
             Employee.clear();
+            if (requestId == null) {
+                MDC.remove("requestId");
+            } else {
+                MDC.put("requestId", requestId);
+            }
         }
 
     }
