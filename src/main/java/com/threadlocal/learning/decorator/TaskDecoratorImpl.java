@@ -38,6 +38,7 @@ public class TaskDecoratorImpl implements TaskDecorator {
 
             } finally {
                 Employee.clear();
+                MDC.remove("requestId");
             }
         };
     }
