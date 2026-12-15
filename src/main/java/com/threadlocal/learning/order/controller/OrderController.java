@@ -20,7 +20,7 @@ public class OrderController {
 
     @PostMapping("/create")
     public String createOrder(@RequestBody OrderRequestDTO orderRequestDTO){
-        orderService.createOrder(orderRequestDTO);
+        orderService.createOrderV2(orderRequestDTO);
         return "Success";
     }
 }

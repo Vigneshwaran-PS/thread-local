@@ -31,6 +31,9 @@ public class OrderEntity {
     @Column(length = 36, name = "phone")
     private String phone;
 
+    @Column(length = 36, name = "price")
+    private String price;
+
     @Column(name = "created_time")
     @CreationTimestamp
     private Timestamp createdTime;

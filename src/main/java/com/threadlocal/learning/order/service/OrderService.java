@@ -5,6 +5,7 @@ import jakarta.transaction.Transactional;
 import com.threadlocal.learning.order.dto.OrderRequestDTO;
 import com.threadlocal.learning.order.repo.OrderRepo;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
@@ -14,10 +15,12 @@ public class OrderService {
 
     private final OrderRepo orderRepo;
     public final OrderItemService orderItemService;
+    private final ApplicationEventPublisher applicationEventPublisher;
 
-    public OrderService(OrderRepo orderRepo, OrderItemService orderItemService) {
+    public OrderService(OrderRepo orderRepo, OrderItemService orderItemService, ApplicationEventPublisher applicationEventPublisher) {
         this.orderRepo = orderRepo;
         this.orderItemService = orderItemService;
+        this.applicationEventPublisher = applicationEventPublisher;
     }
 
     @Transactional(rollbackOn = OrderException.class)
@@ -39,6 +42,18 @@ public class OrderService {
 
     private void saveOrder(OrderRequestDTO order) {
         orderRepo.save(order.getOrder());
+    }
+
+
+    @Transactional(rollbackOn = OrderException.class)
+    public String createOrderV2(OrderRequestDTO request) {
+        var order = orderRepo.save(request.getOrder());
+        String orderId = order.getId();
+
+        applicationEventPublisher.publishEvent(request);
+        System.out.println("Published event for order=" + orderId);
+
+        return orderId;
     }
 
 }
