@@ -23,10 +23,11 @@ public class OrderService {
     @Transactional(rollbackOn = OrderException.class)
     public String createOrder(OrderRequestDTO order){
         try {
-
             saveOrder(order);
             orderItemService.saveOrderItems(order);
-            throw new OrderException(HttpStatus.INTERNAL_SERVER_ERROR,"Failed to create order");
+            Thread.sleep(10000);
+//            throw new OrderException(HttpStatus.INTERNAL_SERVER_ERROR,"Failed to create order");
+            return "success";
         }catch (OrderException e){
             log.info("OrderException occurred : {}",e.getMessage(),e);
             throw new OrderException(HttpStatus.valueOf(e.getStatusCode().value()),e.getReason());
