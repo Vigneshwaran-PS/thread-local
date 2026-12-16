@@ -21,4 +21,11 @@ public class PaymentController {
         paymentService.processPayment();
         return "success";
     }
+
+
+    @PostMapping("/capture")
+    public String capturePayment(){
+        return paymentService.capturePayment();
+
+    }
 }
