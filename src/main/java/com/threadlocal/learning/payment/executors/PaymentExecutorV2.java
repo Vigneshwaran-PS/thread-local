@@ -1,5 +1,6 @@
 package com.threadlocal.learning.payment.executors;
 
+import com.threadlocal.learning.payment.decorator.PaymentDecorator;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
@@ -8,7 +9,6 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.atomic.AtomicInteger;
 
 @Configuration
 public class PaymentExecutorV2 {
@@ -25,8 +25,11 @@ public class PaymentExecutorV2 {
     private static final ScheduledExecutorService scheduledExecutorService =
             Executors.newSingleThreadScheduledExecutor(Thread.ofPlatform().daemon().factory());
 
+    public PaymentExecutorV2() {
+    }
 
-    @Bean(name = "paymentExecutorV2")
+
+    @Bean(name = "paymentExecutorV3")
     public ThreadPoolTaskExecutor threadPoolTaskExecutor(){
         ThreadPoolTaskExecutor t = new ThreadPoolTaskExecutor();
         t.setCorePoolSize(CORE_POOL_SIZE);
@@ -35,6 +38,7 @@ public class PaymentExecutorV2 {
         t.setRejectedExecutionHandler(new ThreadPoolExecutor.AbortPolicy());
         t.setKeepAliveSeconds(KEEP_ALIVE_TIME);
         t.setThreadFactory(threadFactory);
+        t.setTaskDecorator(new PaymentDecorator());
         t.initialize();
         return t;
     }

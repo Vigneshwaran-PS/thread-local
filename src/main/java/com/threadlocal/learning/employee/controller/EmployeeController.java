@@ -1,8 +1,7 @@
-package com.threadlocal.learning.controller;
+package com.threadlocal.learning.employee.controller;
 
-import com.threadlocal.learning.dto.Employee;
-import com.threadlocal.learning.service.EmployeeAysncService;
-import com.threadlocal.learning.service.EmployeeService;
+import com.threadlocal.learning.employee.dto.Employee;
+import com.threadlocal.learning.employee.service.EmployeeService;
 import org.slf4j.MDC;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;

@@ -1,6 +1,6 @@
-package com.threadlocal.learning.config;
+package com.threadlocal.learning.employee.config;
 
-import com.threadlocal.learning.decorator.TaskDecoratorImpl;
+import com.threadlocal.learning.employee.decorator.TaskDecoratorImpl;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.annotation.EnableAsync;

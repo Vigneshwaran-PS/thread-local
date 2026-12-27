@@ -21,9 +21,11 @@ public class PaymentService {
 
     private final Semaphore semaphore = new Semaphore(2);
     private final ThreadPoolTaskExecutor threadPoolTaskExecutor;
+    private final PaymentAsyncService paymentAsyncService;
 
-    public PaymentService(@Qualifier("paymentExecutorV2") ThreadPoolTaskExecutor threadPoolTaskExecutor) {
+    public PaymentService(@Qualifier("paymentExecutorV3") ThreadPoolTaskExecutor threadPoolTaskExecutor, PaymentAsyncService paymentAsyncService) {
         this.threadPoolTaskExecutor = threadPoolTaskExecutor;
+        this.paymentAsyncService = paymentAsyncService;
     }
 
     @SneakyThrows
@@ -49,9 +51,11 @@ public class PaymentService {
 
     public String capturePayment() {
         try {
+            log.info("Employee Service thread name - {} ",Thread.currentThread().getName());
             CompletableFuture<String> completableFuture = submitTask(test());
             String result = completableFuture.join();
             System.out.println("Result : "+result);
+            paymentAsyncService.sendSuccessSms();
             return result;
 
         }catch (OrderException e){
@@ -66,16 +70,19 @@ public class PaymentService {
     public Callable<String> test(){
         return () -> {
             Thread.sleep(5000);
-            System.out.println("Task Executed "+Thread.currentThread().getName());
+            log.info("Employee task thread name - {} ",Thread.currentThread().getName());
             return "Success";
         };
     }
 
 
     private CompletableFuture<String> submitTask(Callable<String> callable){
+        log.info("Employee submitTask thread name - {} ",Thread.currentThread().getName());
         CompletableFuture<String> completableFuture = new CompletableFuture<>();
         try {
+            log.info("Employee completableFuture thread name - {} ",Thread.currentThread().getName());
             threadPoolTaskExecutor.execute(() -> {
+                log.info("Employee executor thread name - {} ",Thread.currentThread().getName());
                 try {
                     completableFuture.complete(callable.call());
                 } catch (Throwable e) {

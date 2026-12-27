@@ -1,4 +1,4 @@
-package com.threadlocal.learning.dto;
+package com.threadlocal.learning.employee.dto;
 
 public class Employee {
 
